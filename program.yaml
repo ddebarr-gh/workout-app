@@ -1,22 +1,22 @@
 reference_weights:
   training_max:
-    - barbell_overhead_press: 100
-    - barbell_deadlift: 100
-    - barbell_bench_press: 100
-    - barbell_back_squat: 100
-    - barbell_calf_raise: 100
+    - barbell_overhead_press: 10
+    - barbell_deadlift: 10
+    - barbell_bench_press: 10
+    - barbell_back_squat: 10
+    - barbell_calf_raise: 10
     - bicep_curl: 10
 
   non_programmed_weight:
-    - lateral_raise: 10
+    - barbell_incline_press: 10
+    - barbell_row: 10
     - fly: 10
+    - lateral_raise: 10
     - reverse_fly: 10
     - wrist_curl: 10
     - reverse_wrist_curl: 10
     - bicep_superset: 10
     - tricep_extension: 10
-    - barbell_incline_press: 100
-    - barbell_row: 100
 
 app_defaults:
   unit: pounds
@@ -27,8 +27,8 @@ app_defaults:
     ties: down
 
   initial_state:
-    week: five-three-one
-    day: bench_day 
+    week: five
+    day: overhead_day
 
   day_order:
     - overhead_day
@@ -50,14 +50,14 @@ prescriptions:
       sets:
         - {reps: 5, percent: 0.40}
         - {reps: 5, percent: 0.50}
-        - {reps: 5, percent: 0.60}
+        - {reps: 3, percent: 0.60}
 
     5-3-1_descending:
       intensity_basis: training_max
       sets:
         - {reps: 5, percent: 0.40}
         - {reps: 5, percent: 0.50}
-        - {reps: 5, percent: 0.60}
+        - {reps: 3, percent: 0.60}
         - reps: 1
           intensity:
             method: top_work_set_offset
@@ -70,10 +70,9 @@ prescriptions:
         - {reps: 5, percent: 0.50}
 
     bbb_transition:
-      intensity_basis: working_weight
+      intensity_basis: training_max
       sets:
-        - {reps: 5, percent: 0.50}
-        - {reps: 3, percent: 0.75}
+        - {reps: 5, percent: 0.40}
 
   5x5:
     - sets: 5
@@ -273,12 +272,12 @@ plan:
     work_set_order: ascending
     superset: squat_calf
 
+  - exercise: chin_up
+    prescription: 3x8
+
   - exercise: barbell_deadlift
     prescription: bbb
     warmup: bbb_transition
-
-  - exercise: chin_up
-    prescription: 3x8
 
   - exercise: side_plank
     prescription: 3x20s
